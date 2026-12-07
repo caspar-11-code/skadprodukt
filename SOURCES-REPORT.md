@@ -1,4 +1,4 @@
-# Raport źródeł — 2026-11-30
+# Raport źródeł — 2026-12-07
 
 Sprawdzono **314** unikalnych URL-i. OK: 282 · ostrzeżenia (blokada botów itp.): 28 · **martwe: 4**
 
@@ -22,13 +22,12 @@ Sprawdzono **314** unikalnych URL-i. OK: 282 · ostrzeżenia (blokada botów itp
 - `503` https://www.oshee.eu (marka:oshee)
 - `503` https://www.ferrero.pl/Ferrero-w-Polsce/ (marka:nutella-kinder)
 - `403` https://www.stellantis.com/en/brands (marka:opel)
-- `UND_ERR_CONNECT_TIMEOUT` https://decode39.com/10311/pirelli-confronts-chinese-influence-as-scenarios-emerge-over-sinochem-stake/ (marka:pirelli)
 - `403` https://www.kaufland.pl (marka:kaufland)
 - `403` https://www.trojmiasto.pl/The-Magnum-Ice-Cream-Company-o48095.html (marka:algida)
 - `403` https://www.stellantis.com/en/news/press-releases/2023/october/stellantis-to-become-a-strategic-shareholder-of-leapmotor-with-1-5-billion-investment-and-bolster-leapmotor-s-global-electric-vehicle-business (marka:leapmotor)
 - `403` https://www.stellantis.com/en/news/press-releases/2024/may/leapmotor-international-begins-operations-to-expand-global-electric-vehicle-sales-starting-september-2024-in-nine-european-countries-followed-by-other-key-growth-regions (marka:leapmotor)
 - `403` https://wspieramrozwoj.pl/greenfield-tea/ (marka:greenfield-tess)
-- `UND_ERR_CONNECT_TIMEOUT` https://www.bremor.com/ (marka:santa-bremor)
+- `UNABLE_TO_VERIFY_LEAF_SIGNATURE` https://www.bremor.com/ (marka:santa-bremor)
 - `418` https://zgh.com/media-center/news/2024-11-14/?lang=en (marka:lynk-co)
 - `418` https://zgh.com/media-center/news/20170929_1/?lang=en (marka:lotus)
 - `UNABLE_TO_VERIFY_LEAF_SIGNATURE` https://www.miesiecznikdealer.pl/rynek/aktualnosci/polski-debiut-marek-omoda-i-jaecoo (marka:omoda-jaecoo)
@@ -41,5 +40,6 @@ Sprawdzono **314** unikalnych URL-i. OK: 282 · ostrzeżenia (blokada botów itp
 - `403` https://www.business-humanrights.org/en/latest-news/turkey-hazelnuts-in-ferrero-rocher-supply-chain-linked-to-child-labour-includes-company-comments/ (składnik:orzechy-laskowe/issue)
 - `403` https://www.business-humanrights.org/en/latest-news/uk-bbc-finds-supermarket-italian-tomato-purees-likely-contain-ingredients-produced-with-forced-labour-in-china-incl-cos-comments/ (składnik:koncentrat-pomidorowy/stat, składnik:koncentrat-pomidorowy/paradox)
 - `403` https://www.fas.usda.gov/data/coffee-world-markets-and-trade (składnik:kawa/stat)
+- `403` https://ncez.pzh.gov.pl/dla-producentow-zywnosci/kraj-i-miejsce-pochodzenia-w-etykietowaniu-prezentacji-i-reklamie-zywnosci/ (składnik:olej-rzepakowy/issue)
 
 _Generowane automatycznie przez tools/check_sources.js (GitHub Actions, co poniedziałek)._
