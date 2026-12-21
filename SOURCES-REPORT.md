@@ -1,12 +1,12 @@
-# Raport źródeł — 2026-12-15
+# Raport źródeł — 2026-12-21
 
-Sprawdzono **314** unikalnych URL-i. OK: 278 · ostrzeżenia (blokada botów itp.): 32 · **martwe: 4**
+Sprawdzono **314** unikalnych URL-i. OK: 280 · ostrzeżenia (blokada botów itp.): 30 · **martwe: 4**
 
 ## ❌ MARTWE — do naprawy (podmień źródło lub oznacz rekord "do-weryfikacji")
-- `404` https://www.prawo.pl/akty/dz-u-ue-l-2024-2754,72392667.html
-  - używane w: marka:mg/stateAid, marka:volvo-cars/stateAid, marka:byd, marka:byd/stateAid
 - `404` https://www.forbes.pl/sylwetka/barbara-i-jan-kolanscy
   - używane w: marka:goplana
+- `404` https://www.wiadomoscihandlowe.pl/najwieksze-sieci-handlowe/pepco/steinhoff-international-holdings-wiekszosciowy-akcjonariusz-spolki-pepco-zostanie-zlikwidowany-taka-decyzje-podjelo-w-srode-26-lipca-nadzwyczajne-zgromadzenie-akcjonariuszy-aktywa-firmy-zostana-sprzedane-w-celu-zaspokojenia-wierzycieli-akcje-pepco-warte-o-2486519
+  - używane w: marka:pepco
 - `404` https://onas.biedronka.pl/releases/grupa-jeronimo-martins
   - używane w: marka:hebe
 - `404` https://www.forbes.pl/sylwetka/teresa-grzebita-i-synowie
@@ -17,10 +17,10 @@ Sprawdzono **314** unikalnych URL-i. OK: 278 · ostrzeżenia (blokada botów itp
 - `403` https://www.lubella.pl (marka:lubella)
 - `403` https://www.theheinekencompany.com (marka:zywiec, marka:warka)
 - `UND_ERR_HEADERS_OVERFLOW` https://www.lidl.pl (marka:lidl-marki-wlasne)
-- `fetch failed` https://www.roshen.com (marka:roshen)
-- `503` https://www.oshee.eu (marka:oshee)
+- `UND_ERR_CONNECT_TIMEOUT` https://www.roshen.com (marka:roshen)
 - `503` https://www.ferrero.pl/Ferrero-w-Polsce/ (marka:nutella-kinder)
-- `20` https://upfield.com/about/ (marka:rama-flora-delma)
+- `ETIMEDOUT` https://www.saicmotor.com/english/index.shtml (marka:mg)
+- `403` https://www.prawo.pl/akty/dz-u-ue-l-2024-2754,72392667.html (marka:mg/stateAid, marka:volvo-cars/stateAid, marka:byd, marka:byd/stateAid)
 - `403` https://www.stellantis.com/en/brands (marka:opel)
 - `403` https://www.kaufland.pl (marka:kaufland)
 - `403` https://www.trojmiasto.pl/The-Magnum-Ice-Cream-Company-o48095.html (marka:algida)
@@ -31,11 +31,9 @@ Sprawdzono **314** unikalnych URL-i. OK: 278 · ostrzeżenia (blokada botów itp
 - `418` https://zgh.com/media-center/news/2024-11-14/?lang=en (marka:lynk-co)
 - `418` https://zgh.com/media-center/news/20170929_1/?lang=en (marka:lotus)
 - `UNABLE_TO_VERIFY_LEAF_SIGNATURE` https://www.miesiecznikdealer.pl/rynek/aktualnosci/polski-debiut-marek-omoda-i-jaecoo (marka:omoda-jaecoo)
-- `UND_ERR_CONNECT_TIMEOUT` https://www.stockwatch.pl/gpw/tarczynski,akcjonariat,wycena.aspx (marka:tarczynski)
 - `403` https://www.britannica.com/money/LOreal (marka:garnier)
 - `403` https://wearmedicine.com/ (marka:medicine)
 - `403` https://wojas.pl/firma/o-nas (marka:wojas)
-- `UND_ERR_CONNECT_TIMEOUT` https://www.stockwatch.pl/wiadomosci/skarb-panstwa-zwiekszyl-udzial-w-pkn-orlen-do-499-proc-po-polaczeniu-koncernu-z-pgnig,akcje,301260 (marka:orlen)
 - `403` https://www.naspers.com/news-insights/group-updates/2023/prosus-n-v-prosus-naspers-s-subsidiary-focuses-classifieds-operations (marka:olx)
 - `403` https://www.globenewswire.com/news-release/2020/11/20/2131023/0/en/iliad-press-release-iliad-s-friendly-public-tender-offer-for-the-Polish-telecom-operator-Play-is-a-success-with-iliad-now-holding-96-7-of-Play-s-capital-and-voting-rights.html (marka:play)
 - `403` https://rejestr.io/krs/427063/terg (marka:media-expert)
