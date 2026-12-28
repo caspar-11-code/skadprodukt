@@ -1,12 +1,10 @@
-# Raport źródeł — 2026-12-21
+# Raport źródeł — 2026-12-28
 
-Sprawdzono **314** unikalnych URL-i. OK: 280 · ostrzeżenia (blokada botów itp.): 30 · **martwe: 4**
+Sprawdzono **314** unikalnych URL-i. OK: 277 · ostrzeżenia (blokada botów itp.): 34 · **martwe: 3**
 
 ## ❌ MARTWE — do naprawy (podmień źródło lub oznacz rekord "do-weryfikacji")
 - `404` https://www.forbes.pl/sylwetka/barbara-i-jan-kolanscy
   - używane w: marka:goplana
-- `404` https://www.wiadomoscihandlowe.pl/najwieksze-sieci-handlowe/pepco/steinhoff-international-holdings-wiekszosciowy-akcjonariusz-spolki-pepco-zostanie-zlikwidowany-taka-decyzje-podjelo-w-srode-26-lipca-nadzwyczajne-zgromadzenie-akcjonariuszy-aktywa-firmy-zostana-sprzedane-w-celu-zaspokojenia-wierzycieli-akcje-pepco-warte-o-2486519
-  - używane w: marka:pepco
 - `404` https://onas.biedronka.pl/releases/grupa-jeronimo-martins
   - używane w: marka:hebe
 - `404` https://www.forbes.pl/sylwetka/teresa-grzebita-i-synowie
@@ -17,9 +15,9 @@ Sprawdzono **314** unikalnych URL-i. OK: 280 · ostrzeżenia (blokada botów itp
 - `403` https://www.lubella.pl (marka:lubella)
 - `403` https://www.theheinekencompany.com (marka:zywiec, marka:warka)
 - `UND_ERR_HEADERS_OVERFLOW` https://www.lidl.pl (marka:lidl-marki-wlasne)
-- `UND_ERR_CONNECT_TIMEOUT` https://www.roshen.com (marka:roshen)
+- `400` https://www.henkel.pl (marka:persil)
+- `fetch failed` https://www.roshen.com (marka:roshen)
 - `503` https://www.ferrero.pl/Ferrero-w-Polsce/ (marka:nutella-kinder)
-- `ETIMEDOUT` https://www.saicmotor.com/english/index.shtml (marka:mg)
 - `403` https://www.prawo.pl/akty/dz-u-ue-l-2024-2754,72392667.html (marka:mg/stateAid, marka:volvo-cars/stateAid, marka:byd, marka:byd/stateAid)
 - `403` https://www.stellantis.com/en/brands (marka:opel)
 - `403` https://www.kaufland.pl (marka:kaufland)
@@ -36,12 +34,16 @@ Sprawdzono **314** unikalnych URL-i. OK: 280 · ostrzeżenia (blokada botów itp
 - `403` https://wojas.pl/firma/o-nas (marka:wojas)
 - `403` https://www.naspers.com/news-insights/group-updates/2023/prosus-n-v-prosus-naspers-s-subsidiary-focuses-classifieds-operations (marka:olx)
 - `403` https://www.globenewswire.com/news-release/2020/11/20/2131023/0/en/iliad-press-release-iliad-s-friendly-public-tender-offer-for-the-Polish-telecom-operator-Play-is-a-success-with-iliad-now-holding-96-7-of-Play-s-capital-and-voting-rights.html (marka:play)
+- `UND_ERR_CONNECT_TIMEOUT` https://grupapolsatplus.pl/en/corporate-governance/shareholder-structure (marka:plus)
 - `403` https://rejestr.io/krs/427063/terg (marka:media-expert)
+- `403` https://www.bankier.pl/wiadomosc/Browar-Namyslow-konczy-produkcje-piwa-Grupa-Zywiec-sie-tlumaczy-9025208.html (marka:namyslow)
 - `403` https://www.bloomberg.com/news/articles/2025-12-03/openai-agrees-to-acquire-neptune-to-improve-ai-model-training (marka:neptune-ai)
 - `403` https://rejestr.io/krs/139259/browar-kormoran (marka:kormoran)
+- `403` https://www.mightyearth.org/ (składnik:kakao/issue)
 - `403` https://www.business-humanrights.org/en/latest-news/turkey-hazelnuts-in-ferrero-rocher-supply-chain-linked-to-child-labour-includes-company-comments/ (składnik:orzechy-laskowe/issue)
 - `403` https://www.business-humanrights.org/en/latest-news/uk-bbc-finds-supermarket-italian-tomato-purees-likely-contain-ingredients-produced-with-forced-labour-in-china-incl-cos-comments/ (składnik:koncentrat-pomidorowy/stat, składnik:koncentrat-pomidorowy/paradox)
 - `403` https://www.fas.usda.gov/data/coffee-world-markets-and-trade (składnik:kawa/stat)
+- `20` https://www.walkfree.org/global-slavery-index/findings/spotlights/forced-labour-at-sea/ (składnik:ryby-owoce-morza/issue)
 - `403` https://ncez.pzh.gov.pl/dla-producentow-zywnosci/kraj-i-miejsce-pochodzenia-w-etykietowaniu-prezentacji-i-reklamie-zywnosci/ (składnik:olej-rzepakowy/issue)
 
 _Generowane automatycznie przez tools/check_sources.js (GitHub Actions, co poniedziałek)._
