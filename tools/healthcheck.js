@@ -8,11 +8,13 @@
  */
 'use strict';
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 const { execSync } = require('child_process');
 
 const ROOT = path.join(__dirname, '..');
-const ENGINE = 'C:\\Users\\hkacp\\auto-content-engine';
+// Silnik wideo: SKADPRODUKT_ENGINE (na serwerze z /etc/skadprodukt.env) albo folder w katalogu użytkownika.
+const ENGINE = process.env.SKADPRODUKT_ENGINE || path.join(os.homedir(), 'auto-content-engine');
 const SITE = 'https://skadprodukt.org';
 
 const out = [];

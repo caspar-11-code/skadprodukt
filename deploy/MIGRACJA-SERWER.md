@@ -1,4 +1,4 @@
-# Migracja skadprodukt na serwer (DESKTOP-JVH406L) — runbook
+# Migracja skadprodukt na serwer — runbook
 
 Cel: przenieść cały pipeline (serwis + render + publikacja + scout trendów) na zawsze-włączony
 serwer, tak by **działał ciągle, a nie tylko gdy laptop jest włączony**, dotykał mniej limitów
@@ -13,7 +13,7 @@ serwerze („wykonaj deploy/MIGRACJA-SERWER.md").
 
 | Element | Gdzie teraz | Problem |
 |---|---|---|
-| Repo serwisu (`serwisPochodzenieProd`) | laptop `asusFair`, OneDrive | OK, ale automat zależy od laptopa |
+| Repo serwisu (`serwisPochodzenieProd`) | laptop, OneDrive | OK, ale automat zależy od laptopa |
 | Silnik (`auto-content-engine`, ~500 MB bez venv) | laptop `C:\`, **poza git, poza OneDrive** | nie ma go na serwerze; zawiera `secrets/` |
 | Automat publikacji | **Task Scheduler laptopa** | działa tylko gdy laptop włączony |
 | Stan publikacji (`skadprodukt_state.json`) | w silniku, na `C:` | jeden właściciel — nie wolno współdzielić przez sync |
@@ -59,9 +59,10 @@ cd ~ && git clone https://github.com/caspar-11-code/skadprodukt.git
 cd ~/skadprodukt
 
 # 4.2 Silnik z laptopa (BEZ .venv/output/__pycache__; ale Z secrets/ i Z voices/ — modele Piper!).
-#     Na LAPTOPIE (Git Bash), przez ZeroTier do IP serwera 10.157.239.240:
+#     Na LAPTOPIE (Git Bash), przez sieć prywatną. Login i adres serwera: `DANE-LOKALNE.txt`
+#     w folderze silnika (poza gitem):
 #   rsync -av --exclude .venv --exclude output --exclude __pycache__ \
-#     /c/Users/hkacp/auto-content-engine/ serwer@10.157.239.240:~/auto-content-engine/
+#     ~/auto-content-engine/ LOGIN@ADRES_SERWERA:~/auto-content-engine/
 #   Sanity po skopiowaniu: MUSZĄ być ~/auto-content-engine/secrets/token.json
 #   ORAZ ~/auto-content-engine/voices/pl_PL-mc_speech-medium.onnx (install-server.sh to sprawdzi).
 
@@ -87,7 +88,7 @@ node ~/skadprodukt/tools/healthcheck.js
 
 1. Potwierdź `git push` z klona serwera (poświadczenia z kroku 4.0) → Cloudflare Pages deploy.
 2. Zsynchronizuj stan: skopiuj aktualny `content/skadprodukt_state.json` z laptopa
-   (`C:\Users\hkacp\auto-content-engine\content\`) do `~/auto-content-engine/content/` na serwerze —
+   (`~\auto-content-engine\content\`) do `~/auto-content-engine/content/` na serwerze —
    inaczej serwer nie wie, co już wyszło (dziś: `wedel`) i mógłby opublikować od nowa.
 3. **Wyłącz automat na laptopie** (PowerShell na laptopie):
    `Disable-ScheduledTask -TaskName "SkadProdukt Daily Short"`
@@ -113,7 +114,7 @@ node ~/skadprodukt/tools/healthcheck.js
 Gdyby serwer zawiódł, wróć do automatu na laptopie w minutę:
 1. Serwer: `systemctl --user disable --now skadprodukt-daily.timer`
 2. **Skopiuj stan z powrotem**: `~/auto-content-engine/content/skadprodukt_state.json` z serwera →
-   `C:\Users\hkacp\auto-content-engine\content\` na laptopie. Stan NIE jest w gicie ani na OneDrive
+   `~\auto-content-engine\content\` na laptopie. Stan NIE jest w gicie ani na OneDrive
    (leży w silniku), więc bez tego kroku laptop nie wie o publikacjach zrobionych przez serwer i
    mógłby wydać je ponownie.
 3. Laptop: `Enable-ScheduledTask -TaskName "SkadProdukt Daily Short"`.

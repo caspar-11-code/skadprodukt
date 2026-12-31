@@ -7,10 +7,10 @@ Dokument dla osoby przejmującej bieżącą obsługę projektu (Damian). Stan: 2
 Trzy połączone elementy:
 
 1. **Serwis https://skadprodukt.org** — statyczny portal edukacyjny: prawdziwe pochodzenie marek (kto produkuje, kto jest właścicielem, skąd kapitał). Repo = ten katalog; hosting Cloudflare Pages (deploy automatyczny po `git push`, ~1 min).
-2. **Kanał YouTube @skadprodukt** — Shorts generowane silnikiem wideo. Konto: WolnyStrzelec111@gmail.com.
-3. **Silnik wideo** — `C:\Users\hkacp\auto-content-engine` (Python + ffmpeg + Piper TTS). Automat publikuje 1 short **co 2 dni o 12:30** (Harmonogram zadań Windows: „SkadProdukt Daily Short").
+2. **Kanał YouTube @skadprodukt** — Shorts generowane silnikiem wideo. Konto Google i inne dane dostępowe: `DANE-LOKALNE.txt` w folderze silnika, poza gitem.
+3. **Silnik wideo** — `~\auto-content-engine` (Python + ffmpeg + Piper TTS). Automat publikuje 1 short **co 2 dni o 12:30** (Harmonogram zadań Windows: „SkadProdukt Daily Short").
 
-Wsparcie: https://buycoffee.to/skadprodukt (konto: WolnyStrzelec111@gmail.com).
+Wsparcie: https://buycoffee.to/skadprodukt (konto jak na YouTube).
 
 ## Zasady nienegocjowalne
 
@@ -23,7 +23,7 @@ Wsparcie: https://buycoffee.to/skadprodukt (konto: WolnyStrzelec111@gmail.com).
 
 ## Rutyna (co i kiedy)
 
-**Automat robi sam:** co 2 dni o 12:30 bierze pierwszy niepublikowany slug z `C:\Users\hkacp\auto-content-engine\content\kolejka.json`, renderuje MP4 i publikuje PUBLICZNIE na YT. Stan w `content\skadprodukt_state.json`.
+**Automat robi sam:** co 2 dni o 12:30 bierze pierwszy niepublikowany slug z `~\auto-content-engine\content\kolejka.json`, renderuje MP4 i publikuje PUBLICZNIE na YT. Stan w `content\skadprodukt_state.json`.
 
 **Ty (raz na 2-3 dni, 2 minuty):**
 ```
@@ -50,11 +50,11 @@ git add -A && git commit -m "feat: marka X" && git push
 
 Automat robi zwykłe shorty sam. Hero (lepiej dopracowane, tematyczne) robisz ręcznie:
 
-1. Skopiuj wzór: `C:\Users\hkacp\auto-content-engine\custom\top5-niby-polskie.json` albo `spozywcze-niby-polskie.json`.
+1. Skopiuj wzór: `~\auto-content-engine\custom\top5-niby-polskie.json` albo `spozywcze-niby-polskie.json`.
 2. Kluczowe pole **`speak`** — ten sam tekst co `lines`+`cta`, ale FONETYCZNIE (Heinz→„Hajnc", Geely→„Dżili", liczby słownie: „od tysiąc dziewięćset..."). **Liczba zdań w `speak` musi być równa liczbie zdań w `lines`+`cta`** — inaczej render odmówi. Wymowa pojedynczych słów dla zwykłych shortów: `custom\pronunciations.json` (jedna linia na markę).
 3. Render i upload (PowerShell, z katalogu silnika):
 ```
-cd C:\Users\hkacp\auto-content-engine
+cd ~/auto-content-engine
 .venv\Scripts\python.exe make_short_v2.py custom\moj-short.json
 ```
 4. Upload jako **private**, link do recenzji dla Kacpra — publikuje on (albo Ty po jego OK). Wzór uploadu masz w historii: `youtube_upload.upload(mp4, title, desc, tags, privacy="private")`.
@@ -67,12 +67,12 @@ Pełny ranking w `POPULARNOSC-SEKTOROW.md`. Skrót: **jedzenie/FMCG to filar** (
 
 | Objaw | Co zrobić |
 |---|---|
-| Upload padł / brak tokenu | `cd C:\Users\hkacp\auto-content-engine && .venv\Scripts\python.exe youtube_upload.py auth` (przeglądarka → konto WolnyStrzelec111; token ma scope upload+force-ssl, backup w secrets/token.backup.json) |
+| Upload padł / brak tokenu | `cd ~/auto-content-engine && .venv\Scripts\python.exe youtube_upload.py auth` (przeglądarka → konto kanału; token ma scope upload+force-ssl, backup w secrets/token.backup.json) |
 | Trzeba hurtowo poprawić opisy/tagi istniejących filmów | edytuj listę VIDEOS i teksty w `update_yt_all.py`, potem `.venv\Scripts\python.exe update_yt_all.py` |
 | `curl` błąd CRYPT_E_NO_REVOCATION_CHECK | dodaj flagę `--ssl-no-revoke` (specyfika Windows/schannel) |
 | Statystyki „nieaktualne" na stronie | to cache karty przeglądarki — Ctrl+F5; serwer ma `max-age=0` |
 | Głos przekręca nazwę | dopisz wymowę do `custom\pronunciations.json`, wyrenderuj ponownie |
-| Automat nic nie opublikował | `node tools/healthcheck.js`, potem log `C:\Users\hkacp\auto-content-engine\logs\skadprodukt_daily.log` |
+| Automat nic nie opublikował | `node tools/healthcheck.js`, potem log `~\auto-content-engine\logs\skadprodukt_daily.log` |
 | PowerShell nie zna `&&` | to PS 5.1 — rozdziel `;` albo użyj Git Bash |
 
 ## Co wymaga zgody Kacpra

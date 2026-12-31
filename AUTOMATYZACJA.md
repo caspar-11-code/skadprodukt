@@ -30,7 +30,7 @@ Rekordy `do-weryfikacji` są **celowo pomijane** — nie publikujemy niepotwierd
 
 ## 1a. Kanał YouTube — DZIAŁA W PEŁNI AUTOMATYCZNIE (2026-07-03)
 
-- Konto: `WolnyStrzelec111@gmail.com` · kanał: **SkądProdukt** · handle: **@skadprodukt** · ID: `UCDYpMzQn0anBjh-n2aP48qQ` · https://www.youtube.com/@skadprodukt
+- Konto Google: `DANE-LOKALNE.txt` w folderze silnika (poza gitem) · kanał: **SkądProdukt** · handle: **@skadprodukt** · ID: `UCDYpMzQn0anBjh-n2aP48qQ` · https://www.youtube.com/@skadprodukt
 - **Cały pipeline skonfigurowany i zweryfikowany:** Google Cloud projekt `skadprodukt-yt`, YouTube Data API v3 włączone, ekran zgody „SkadProdukt Uploader" opublikowany w **Production** (token bez 7-dniowego wygasania), klient OAuth Desktop, token w `auto-content-engine/secrets/token.json`.
 - **Pierwszy film opublikowany:** https://www.youtube.com/watch?v=xVrwlXhRa60 (Wedel).
 - **Automat dzienny:** Task Scheduler „SkadProdukt Daily Short" — codziennie 16:00 uruchamia `skadprodukt_daily.py` (render kolejnego z `output/shorts/` + upload; stan w `content/skadprodukt_state.json`, log w `logs/skadprodukt_daily.log`). Ręczne sterowanie: `python skadprodukt_daily.py [--slug X] [--dry-run]`.
@@ -38,7 +38,7 @@ Rekordy `do-weryfikacji` są **celowo pomijane** — nie publikujemy niepotwierd
 
 ## 2. Montaż wideo — WZORZEC (`make_short_v2.py`, zatwierdzony 2026-07-04)
 
-Silnik: `C:\Users\hkacp\auto-content-engine\make_short_v2.py`. Daily (`skadprodukt_daily.py`) używa `generate_v2`, więc **każdy short automatycznie dostaje pełny wzorzec** — nic nie trzeba ustawiać per film.
+Silnik: `~\auto-content-engine\make_short_v2.py`. Daily (`skadprodukt_daily.py`) używa `generate_v2`, więc **każdy short automatycznie dostaje pełny wzorzec** — nic nie trzeba ustawiać per film.
 
 **Kanon (nie zmieniać bez powodu):**
 - **Głos:** Piper `pl_PL-mc_speech-medium` (natywny PL — NIGDY nie przełącza na angielski), `SynthesisConfig(length_scale=0.95, noise_w_scale=0.62, noise_scale=0.58)` = pewny, stabilny ton.

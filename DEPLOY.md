@@ -1,6 +1,6 @@
 # Wdrożenie SkądProdukt.org na Cloudflare Pages (0 zł + domena)
 
-Domena **skadprodukt.org** jest już na koncie Cloudflare (account ID `2a154ac3f77283fec2b8954342fcf29c`). Pipeline jak w gamestheory.org: GitHub → Cloudflare Pages auto-deploy po pushu na `main`.
+Domena **skadprodukt.org** jest już na koncie Cloudflare. Pipeline jak w gamestheory.org: GitHub → Cloudflare Pages auto-deploy po pushu na `main`.
 
 ## 1. Repo na GitHub
 Konto `caspar-11-code`, repo np. `skadprodukt`:

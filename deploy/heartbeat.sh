@@ -11,7 +11,7 @@ RC="${2:-0}"
 # (np. TERM/KILL przy timeoucie) gdy usługę ubito. Nienumeryczne traktujemy jako awarię.
 case "$RC" in ''|*[!0-9]*) RC=1 ;; esac
 
-STATE_DIR="${SKADPRODUKT_ENGINE:-/home/serwer/auto-content-engine}/logs"
+STATE_DIR="${SKADPRODUKT_ENGINE:-$HOME/auto-content-engine}/logs"
 mkdir -p "$STATE_DIR"
 STAMP="$(date -Iseconds)"
 echo "{\"job\":\"$JOB\",\"rc\":$RC,\"at\":\"$STAMP\"}" > "$STATE_DIR/heartbeat-$JOB.json"
@@ -30,7 +30,7 @@ fi
 
 # po udanym zadaniu — lekki healthcheck spójności (bez publikacji)
 if [ "$JOB" = "daily" ] || [ "$JOB" = "health" ]; then
-  cd "${SKADPRODUKT_REPO:-/home/serwer/skadprodukt}" || exit 0
+  cd "${SKADPRODUKT_REPO:-$HOME/skadprodukt}" || exit 0
   if ! "${SKADPRODUKT_NODE:-node}" tools/healthcheck.js > "$STATE_DIR/health-last.txt" 2>&1; then
     # tylko lakoniczny sygnał na publiczny ntfy; szczegóły zostają lokalnie w logs/health-last.txt
     notify "skadprodukt: healthcheck zglasza BLEDY" \

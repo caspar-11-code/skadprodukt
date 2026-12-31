@@ -3,7 +3,7 @@
  * Generator treści wideo/social z bazy produktów.
  * node tools/generate_shorts.js  →  output/shorts/*.json + *.txt  oraz  output/cards/*.svg
  *
- * Format JSON jest zgodny z silnikiem C:\Users\hkacp\auto-content-engine
+ * Format JSON jest zgodny z silnikiem auto-content-engine (osobny folder, poza tym repozytorium)
  * (make_short.py: hook → lines[] → cta; lektor edge-tts de-DE-FlorianMultilingualNeural).
  * Karty SVG (1080x1350) można wrzucać bezpośrednio jako grafiki na social
  * lub renderować do PNG (przeglądarka / ffmpeg).
