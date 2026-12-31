@@ -5,7 +5,7 @@ Domena **skadprodukt.org** jest już na koncie Cloudflare (account ID `2a154ac3f
 ## 1. Repo na GitHub
 Konto `caspar-11-code`, repo np. `skadprodukt`:
 ```
-cd "W:\OneDrive - Politechnika Śląska\!AI-fableTest-serwisPochodzenieProd"
+cd "<folder projektu>"
 git remote add origin https://github.com/caspar-11-code/skadprodukt.git
 git push -u origin main
 ```

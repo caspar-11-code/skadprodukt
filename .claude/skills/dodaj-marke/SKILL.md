@@ -5,7 +5,7 @@ description: Dodaje nowe marki/składniki do bazy skadprodukt.org - research w i
 
 # Dodawanie marki/składnika do skadprodukt.org
 
-Katalog projektu: `W:\OneDrive - Politechnika Śląska\!AI-fableTest-serwisPochodzenieProd`
+Katalog projektu: główny folder tego repozytorium (ten z `build.js`).
 
 ## Wejście
 - Argument użytkownika (nazwy marek/składników), LUB
